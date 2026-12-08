@@ -162,6 +162,7 @@
             label28 = new Label();
             label29 = new Label();
             pnlFeedBack = new Panel();
+            button1 = new Button();
             btnSub = new Button();
             textBox2 = new TextBox();
             comboBox2 = new ComboBox();
@@ -1781,6 +1782,7 @@
             // 
             // pnlFeedBack
             // 
+            pnlFeedBack.Controls.Add(button1);
             pnlFeedBack.Controls.Add(btnSub);
             pnlFeedBack.Controls.Add(textBox2);
             pnlFeedBack.Controls.Add(comboBox2);
@@ -1796,12 +1798,25 @@
             pnlFeedBack.TabIndex = 32;
             pnlFeedBack.Paint += pnlFeedBack_Paint;
             // 
+            // button1
+            // 
+            button1.BackColor = Color.PaleTurquoise;
+            button1.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            button1.ForeColor = Color.White;
+            button1.Location = new Point(23, 465);
+            button1.Name = "button1";
+            button1.Size = new Size(144, 34);
+            button1.TabIndex = 9;
+            button1.Text = "ManageFeedBack";
+            button1.UseVisualStyleBackColor = false;
+            button1.Click += button1_Click;
+            // 
             // btnSub
             // 
             btnSub.BackColor = Color.DarkTurquoise;
             btnSub.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnSub.ForeColor = Color.White;
-            btnSub.Location = new Point(19, 427);
+            btnSub.Location = new Point(23, 402);
             btnSub.Name = "btnSub";
             btnSub.Size = new Size(207, 56);
             btnSub.TabIndex = 8;
@@ -2129,5 +2144,6 @@
         private Label lblstarMonaco;
         private Label lblrateMerlion;
         private Label lblstarRio;
+        private Button button1;
     }
 }

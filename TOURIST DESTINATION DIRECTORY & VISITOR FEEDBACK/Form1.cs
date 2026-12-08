@@ -62,6 +62,12 @@ namespace TOURIST_DESTINATION_DIRECTORY___VISITOR_FEEDBACK
             pnlInforRio.Visible = false;
 
         }
+
+        public void RefreshFeedbackUI()
+        {
+            RefreshAllFeedback();
+            UpdateAllRatings();
+        }
         private void Form1_Load(object sender, EventArgs e)
         {
             panel2.Visible = true;
@@ -105,7 +111,7 @@ namespace TOURIST_DESTINATION_DIRECTORY___VISITOR_FEEDBACK
 
         }
 
-        private List<Feedback> allFeedback = new List<Feedback>();
+        public List<Feedback> allFeedback = new List<Feedback>();
 
         public class Feedback
         {
@@ -636,7 +642,7 @@ namespace TOURIST_DESTINATION_DIRECTORY___VISITOR_FEEDBACK
             pnlBurj.Visible = true;
             pnlBurj.BringToFront();
             ChangeLabelColor(lblDestination, lblHome, lblFeedback);
-        } 
+        }
 
         private void pnlShibuya_Paint(object sender, PaintEventArgs e)
         {
@@ -952,7 +958,7 @@ namespace TOURIST_DESTINATION_DIRECTORY___VISITOR_FEEDBACK
 
                 var detailsPanel = GetDetailsPanel(fb.Destination);
                 if (detailsPanel != null)
-                    AddFeedbackCard(detailsPanel, fb);         
+                    AddFeedbackCard(detailsPanel, fb);
             }
 
             foreach (var p in allPanels)
@@ -961,7 +967,7 @@ namespace TOURIST_DESTINATION_DIRECTORY___VISITOR_FEEDBACK
 
         private void btnSub_Click(object sender, EventArgs e)
         {
-            
+
             if (comboBox1.SelectedIndex < 0)
             {
                 MessageBox.Show("Please choose a destination.");
@@ -995,6 +1001,7 @@ namespace TOURIST_DESTINATION_DIRECTORY___VISITOR_FEEDBACK
             ResetFeedbackForm();
 
             UpdateAllRatings();
+
         }
 
         private FlowLayoutPanel GetDetailsPanel(string destination)
@@ -1008,7 +1015,7 @@ namespace TOURIST_DESTINATION_DIRECTORY___VISITOR_FEEDBACK
             if (d.Contains("monaco")) return fnlMonaco;
             if (d.Contains("rio")) return fnlRio;
             if (d.Contains("rio") || d.Contains("brazil") || d.Contains("christ"))
-                return fnlFeedBackPage; 
+                return fnlFeedBackPage;
             return null;
         }
 
@@ -1090,15 +1097,15 @@ namespace TOURIST_DESTINATION_DIRECTORY___VISITOR_FEEDBACK
                 });
             }
 
-            
+
             Add("Burj Khalifa", "Maria", 5, "The view from the top at sunset was unforgettable.");
             Add("Burj Khalifa", "Daniel", 4, "Worth the wait, but book your tickets early.");
 
-            
+
             Add("Shibuya", "Aiko", 4, "The crossing is chaotic and fun, great at night.");
             Add("Shibuya", "Liam", 3, "Very crowded, but the food around it is great.");
 
-            
+
             Add("Kyoto", "Sofia", 5, "Peaceful temples and beautiful streets.");
             Add("Kyoto", "James", 5, "My favorite trip so far, I'd go back anytime.");
 
@@ -1125,6 +1132,12 @@ namespace TOURIST_DESTINATION_DIRECTORY___VISITOR_FEEDBACK
         private void label66_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            Form2 f2 = new Form2(this);
+            f2.ShowDialog();
         }
     }
 }
