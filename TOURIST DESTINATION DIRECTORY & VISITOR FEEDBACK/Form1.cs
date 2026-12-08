@@ -934,7 +934,7 @@ namespace TOURIST_DESTINATION_DIRECTORY___VISITOR_FEEDBACK
             FlowLayoutPanel[] allPanels =
             {
         latestPanel, flpFeedBackBurj, FeedBackShibuya,
-        flFeedBackKyoto, fnlMonaco, fnlRio, fnlFeedBackPage
+        flFeedBackKyoto, fnlMerlion, fnlMonaco, fnlRio, fnlFeedBackPage
     };
 
             foreach (var p in allPanels)
@@ -1004,8 +1004,9 @@ namespace TOURIST_DESTINATION_DIRECTORY___VISITOR_FEEDBACK
             if (d.Contains("burj")) return flpFeedBackBurj;
             if (d.Contains("shibuya")) return FeedBackShibuya;
             if (d.Contains("kyoto")) return flFeedBackKyoto;
-            if (d.Contains("merlion")) return fnlMonaco;
-            if (d.Contains("monaco")) return fnlRio;  
+            if (d.Contains("merlion")) return fnlMerlion;
+            if (d.Contains("monaco")) return fnlMonaco;
+            if (d.Contains("rio")) return fnlRio;
             if (d.Contains("rio") || d.Contains("brazil") || d.Contains("christ"))
                 return fnlFeedBackPage; 
             return null;
